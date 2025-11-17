@@ -1,0 +1,75 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "AppController_getData",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppDataResult"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get data with items array and count",
+        "tags": [
+          "App"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "NestJS API",
+    "description": "NestJS API with Swagger documentation",
+    "version": "1.0",
+    "contact": {
+
+    }
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "App": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Name of the app.",
+            "example": "example-app"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "AppDataResult": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "description": "Returned rows. Might be less than `total` if the data is being paged.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/App"
+            }
+          },
+          "total": {
+            "type": "number",
+            "description": "Total number of rows that match the filters.\nUsed when paging.",
+            "example": 100
+          }
+        },
+        "required": [
+          "items",
+          "total"
+        ]
+      }
+    }
+  }
+}
